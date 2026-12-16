@@ -11,3 +11,6 @@ backend/node_modules/
 *.pdf
 # Backup database lokal
 backup_*.sql
+
+# Catatan pengumpulan tugas (berisi data anggota kelompok)
+AdityaZianur_*.txt
