@@ -1,5 +1,7 @@
 # KateringKu
 
+**Demo:** https://kateringku-seven.vercel.app
+
 Website katering: React (Vite) untuk frontend, Express untuk backend, MySQL untuk database.
 Gambar menu disimpan di Cloudinary, dan link-nya sudah ada di file SQL. Jadi setelah database diimport, foto makanan langsung muncul.
 
