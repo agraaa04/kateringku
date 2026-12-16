@@ -4,7 +4,7 @@ const mysql = require("mysql2/promise");
 const dotenv = require("dotenv");
 
 // Muat environment variables dari file .env
-dotenv.config();
+dotenv.config({ path: require("path").join(__dirname, "..", ".env"), quiet: true });
 
 // Konfigurasi database - support DATABASE_URL atau individual variables
 let dbConfig;
@@ -18,6 +18,11 @@ if (process.env.DATABASE_URL) {
     password: url.password,
     database: url.pathname.substring(1), // Remove leading slash
     port: url.port || 3306,
+    // Aiven dan hosting MySQL lain biasanya mewajibkan SSL (?ssl-mode=REQUIRED)
+    ...(/required/i.test(url.searchParams.get("ssl-mode") || "") ||
+    process.env.DB_SSL === "true"
+      ? { ssl: { rejectUnauthorized: false } }
+      : {}),
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,

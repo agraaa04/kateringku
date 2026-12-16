@@ -1,5 +1,5 @@
 const db = require("../config/db");
-require("dotenv").config();
+require("dotenv").config({ path: require("path").join(__dirname, "..", ".env"), quiet: true });
 const cloudinary = require("cloudinary").v2;
 
 cloudinary.config({

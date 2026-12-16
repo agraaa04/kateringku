@@ -1,6 +1,8 @@
+const path = require("path");
+const fs = require("fs");
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
+require("dotenv").config({ path: require("path").join(__dirname, ".env"), quiet: true });
 const db = require("./config/db");
 
 // Import Routes
@@ -17,13 +19,21 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
+// CORS hanya diperlukan kalau frontend dijalankan di alamat lain (mis. Vite dev server).
+// Saat production, frontend disajikan oleh server ini sendiri, jadi satu origin.
+// Origin tambahan bisa diisi lewat CORS_ORIGINS (dipisah koma).
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:5173",
+  ...(process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean),
+];
+
 app.use(
   cors({
-    origin: [
-      "https://kateringku.onrender.com", // URL frontend di Render (tanpa slash di akhir)
-      "http://localhost:3000", // Untuk development
-      "http://localhost:5173", // Vite dev server
-    ],
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
@@ -84,6 +94,16 @@ app.get("/api/test", (req, res) => {
     origin: req.headers.origin,
   });
 });
+
+// Sajikan hasil build frontend (frontend/dist) dari server yang sama
+const frontendDist = path.join(__dirname, "..", "frontend", "dist");
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  // Semua route non-API diarahkan ke index.html supaya React Router jalan
+  app.get(/^(?!\/api\/).*/, (req, res) => {
+    res.sendFile(path.join(frontendDist, "index.html"));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`Server berjalan di port ${PORT}`);

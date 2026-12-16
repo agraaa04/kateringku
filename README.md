@@ -55,3 +55,20 @@ Port 5000 dipakai AirPlay Receiver. Kalau backend langsung berhenti setelah dija
 
 - `backend/.env`: `PORT=5001`
 - `frontend/.env`: `VITE_API_URL=http://localhost:5001`
+
+## Deploy online (Render + Aiven)
+
+Di production, satu server Express menjalankan API sekaligus menyajikan hasil build React. Jadi website cukup punya satu link.
+
+1. **Database (Aiven):** buat service MySQL dengan Free plan, lalu salin *Service URI*. Import `backend/database_schema.sql` ke database itu.
+2. **Server (Render):** pilih New, lalu Blueprint, lalu pilih repo ini. Render membaca `render.yaml` secara otomatis. Isi environment variable berikut:
+   - `DATABASE_URL`: Service URI dari Aiven. Ganti `/defaultdb` dengan `/catering_uts_awp`.
+   - `CLOUDINARY_*`: opsional, hanya dipakai untuk upload gambar menu baru.
+3. Setelah deploy selesai, website bisa dibuka di `https://<nama-service>.onrender.com`.
+
+Untuk mencoba mode production di laptop:
+
+```bash
+npm run build
+npm start   # buka http://localhost:5000 (atau PORT di backend/.env)
+```
