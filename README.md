@@ -56,17 +56,20 @@ Port 5000 dipakai AirPlay Receiver. Kalau backend langsung berhenti setelah dija
 - `backend/.env`: `PORT=5001`
 - `frontend/.env`: `VITE_API_URL=http://localhost:5001`
 
-## Deploy online (Render + Aiven)
+## Deploy online (Vercel + Aiven)
 
-Di production, satu server Express menjalankan API sekaligus menyajikan hasil build React. Jadi website cukup punya satu link.
+Di Vercel, frontend React disajikan sebagai file statis dan backend Express berjalan sebagai serverless function (`api/index.js`). Semua pengaturannya ada di `vercel.json`.
 
-1. **Database (Aiven):** buat service MySQL dengan Free plan, lalu salin *Service URI*. Import `backend/database_schema.sql` ke database itu.
-2. **Server (Render):** pilih New, lalu Blueprint, lalu pilih repo ini. Render membaca `render.yaml` secara otomatis. Isi environment variable berikut:
+1. **Database (Aiven):** buat service MySQL dengan Free plan, lalu import `backend/database_schema.sql` ke database itu.
+2. **Vercel:** pilih Add New, lalu Project, lalu import repo ini. Isi environment variable berikut:
    - `DATABASE_URL`: Service URI dari Aiven. Ganti `/defaultdb` dengan `/catering_uts_awp`.
+   - `JWT_SECRET`: string acak yang panjang.
    - `CLOUDINARY_*`: opsional, hanya dipakai untuk upload gambar menu baru.
-3. Setelah deploy selesai, website bisa dibuka di `https://<nama-service>.onrender.com`.
+3. Klik Deploy. Website bisa dibuka di `https://<nama-project>.vercel.app`.
 
-Untuk mencoba mode production di laptop:
+`render.yaml` tetap disediakan kalau ingin deploy ke Render.
+
+Untuk mencoba mode production di laptop (satu server Express yang juga menyajikan hasil build React):
 
 ```bash
 npm run build

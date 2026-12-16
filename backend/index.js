@@ -105,6 +105,12 @@ if (fs.existsSync(frontendDist)) {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`Server berjalan di port ${PORT}`);
-});
+// Di Vercel, app dijalankan sebagai serverless function (lihat api/index.js),
+// jadi server hanya listen saat file ini dijalankan langsung (npm start / npm run dev).
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server berjalan di port ${PORT}`);
+  });
+}
+
+module.exports = app;
