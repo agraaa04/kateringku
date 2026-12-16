@@ -58,7 +58,9 @@ Port 5000 dipakai AirPlay Receiver. Kalau backend langsung berhenti setelah dija
 
 ## Deploy online (Vercel + Aiven)
 
-Di Vercel, frontend React disajikan sebagai file statis dan backend Express berjalan sebagai serverless function (`api/index.js`). Semua pengaturannya ada di `vercel.json`.
+Website online: **https://kateringku-seven.vercel.app**
+
+Di Vercel, project ini dijalankan sebagai dua *services* (lihat `vercel.json`): `frontend/` (Vite, file statis) dan `backend/` (Express, serverless). Request `/api/*` diarahkan ke backend, sisanya ke frontend.
 
 1. **Database (Aiven):** buat service MySQL dengan Free plan, lalu import `backend/database_schema.sql` ke database itu.
 2. **Vercel:** pilih Add New, lalu Project, lalu import repo ini. Isi environment variable berikut:

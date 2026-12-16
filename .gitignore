@@ -14,3 +14,5 @@ backup_*.sql
 
 # Catatan pengumpulan tugas (berisi data anggota kelompok)
 AdityaZianur_*.txt
+.vercel
+.env*

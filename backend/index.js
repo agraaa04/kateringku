@@ -105,7 +105,7 @@ if (fs.existsSync(frontendDist)) {
   });
 }
 
-// Di Vercel, app dijalankan sebagai serverless function (lihat api/index.js),
+// Di Vercel, app dijalankan sebagai service Express (lihat vercel.json),
 // jadi server hanya listen saat file ini dijalankan langsung (npm start / npm run dev).
 if (require.main === module) {
   app.listen(PORT, () => {
